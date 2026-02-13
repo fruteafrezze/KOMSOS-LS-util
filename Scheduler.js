@@ -31,3 +31,8 @@ const members = [
 function getEligibleMembers(currentWeek){
     return members.filter(m => m.lastWeek !== currentWeek-1);
 }
+
+function sortByTotalTask(getEligibleMembers){
+    return members.sort((a,b)=>a.total - b.total);
+}
+
