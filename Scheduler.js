@@ -32,7 +32,36 @@ function getEligibleMembers(currentWeek){
     return members.filter(m => m.lastWeek !== currentWeek-1);
 }
 
-function sortByTotalTask(getEligibleMembers){
-    return members.sort((a,b)=>a.total - b.total);
+function sortByTotalTask(members){
+    return members.sort((a,b) => a.total - b.total);
 }
 
+function assignRoles(members, Roles, currentWeek){
+    return Roles.map((role, index) => {
+        const member = members[index];
+
+        member.lastRole =  role;
+        member.lastWeek = currentWeek;
+        member.total += 1;
+
+        return {
+            role,
+            name: member.name
+        }
+    });
+}
+
+const currentWeek = 5;
+const eligbleMembers = getEligibleMembers(currentWeek);
+const sortedMembers = sortByTotalTask(eligbleMembers);
+
+const Roles = ["OBS+PTz", "PJ"];
+
+
+console.table(
+  sortedMembers.map(m => ({
+    name: m.name,
+    total: m.total,
+    lastWeek: m.lastWeek
+  }))
+);
