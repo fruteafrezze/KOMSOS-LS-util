@@ -57,6 +57,26 @@ const sortedMembers = sortByTotalTask(eligbleMembers);
 
 const Roles = ["OBS+PTz", "PJ"];
 
+function assignOneShift(list, currentWeek){
+    const operator = list[0];
+    const monitoring = list[1];
+
+    operator.lastRole = "OBS+PTz";
+    operator.lastWeek = currentWeek;
+    operator.total++;
+
+    monitoring.lastRole = "PJ";
+    monitoring.lastWeek = currentWeek;
+    monitoring.total++;
+
+    return {
+        operator: operator.name,
+        monitoring: monitoring.name
+    }
+}
+
+const shift1 = assignOneShift(sortedMembers, currentWeek);
+console.log("Shift 1:", shift1);
 
 console.table(
   sortedMembers.map(m => ({
